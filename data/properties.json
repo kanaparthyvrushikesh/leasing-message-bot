@@ -7,5 +7,14 @@
       "pool": "pool",
       "fitness": "24/7 fitness center"
     }
+  },
+  "Green Park Residency": {
+    "short_name": "Green Park",
+    "tour_link": "https://greenpark.example/tour",
+    "open_tour_days": ["Sat", "Sun"],
+    "amenities": {
+      "parking": "covered parking",
+      "garden": "rooftop garden"
+    }
   }
 }
