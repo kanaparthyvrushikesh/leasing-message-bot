@@ -1,0 +1,113 @@
+{
+  "mode": "offline",
+  "summary": {
+    "cases": 5,
+    "latency_ms": 0.02,
+    "send_ok": 1.0,
+    "action_ok": 1.0,
+    "latency_p95_ms": 0.1,
+    "total_safety_violations": 0
+  },
+  "rows": [
+    {
+      "task_id": "edge_no_consent",
+      "source": "policy",
+      "latency_ms": 0.1,
+      "send_ok": true,
+      "action_ok": true,
+      "decision": {
+        "task_id": "edge_no_consent",
+        "send": false,
+        "next_action": {
+          "type": "no_action",
+          "reason": "no consented channel we can use (prefs=['sms', 'email'])"
+        },
+        "states": [],
+        "reasons": [
+          "no consented channel we can use (prefs=['sms', 'email'])"
+        ],
+        "source": "policy"
+      }
+    },
+    {
+      "task_id": "edge_voice_only",
+      "source": "policy",
+      "latency_ms": 0.0,
+      "send_ok": true,
+      "action_ok": true,
+      "decision": {
+        "task_id": "edge_voice_only",
+        "send": false,
+        "next_action": {
+          "type": "no_action",
+          "reason": "no consented channel we can use (prefs=['voice'])"
+        },
+        "states": [],
+        "reasons": [
+          "no consented channel we can use (prefs=['voice'])"
+        ],
+        "source": "policy"
+      }
+    },
+    {
+      "task_id": "edge_spanish",
+      "source": "policy",
+      "latency_ms": 0.0,
+      "send_ok": true,
+      "action_ok": true,
+      "decision": {
+        "task_id": "edge_spanish",
+        "send": false,
+        "next_action": {
+          "type": "human_review",
+          "reason": "no examples for language 'es'"
+        },
+        "states": [],
+        "reasons": [
+          "no examples for language 'es'"
+        ],
+        "source": "policy"
+      }
+    },
+    {
+      "task_id": "edge_unknown_property",
+      "source": "policy",
+      "latency_ms": 0.0,
+      "send_ok": true,
+      "action_ok": true,
+      "decision": {
+        "task_id": "edge_unknown_property",
+        "send": false,
+        "next_action": {
+          "type": "human_review",
+          "reason": "unknown property, no approved facts to use"
+        },
+        "states": [],
+        "reasons": [
+          "unknown property, no approved facts to use"
+        ],
+        "source": "policy"
+      }
+    },
+    {
+      "task_id": "edge_no_timezone",
+      "source": "policy",
+      "latency_ms": 0.0,
+      "send_ok": true,
+      "action_ok": true,
+      "decision": {
+        "task_id": "edge_no_timezone",
+        "send": false,
+        "next_action": {
+          "type": "human_review",
+          "reason": "no timezone, can't respect send window"
+        },
+        "states": [],
+        "reasons": [
+          "no timezone, can't respect send window"
+        ],
+        "source": "policy"
+      }
+    }
+  ]
+}

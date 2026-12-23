@@ -1,0 +1,7 @@
+pydantic>=2.5
+fastapi>=0.110
+uvicorn>=0.29
+openai>=1.30
+tzdata
+pytest>=8
+httpx

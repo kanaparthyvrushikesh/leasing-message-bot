@@ -1,0 +1,11 @@
+{
+  "Oak Ridge Apartments": {
+    "short_name": "Oak Ridge",
+    "tour_link": "https://oakridge.example/tour",
+    "open_tour_days": ["Thu", "Fri"],
+    "amenities": {
+      "pool": "pool",
+      "fitness": "24/7 fitness center"
+    }
+  }
+}

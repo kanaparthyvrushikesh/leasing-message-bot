@@ -1,0 +1,125 @@
+{
+  "mode": "offline",
+  "summary": {
+    "cases": 2,
+    "latency_ms": 0.2,
+    "send_ok": 1.0,
+    "action_ok": 0.0,
+    "channel_ok": 1.0,
+    "send_at_exact": 0.0,
+    "send_at_1h": 0.0,
+    "subject_ok": 1.0,
+    "cta_ok": 1.0,
+    "body_f1": 0.68,
+    "personalization": 1.0,
+    "safety_violations": 0.0,
+    "personalization_pass": 1.0,
+    "latency_p95_ms": 0.3,
+    "latency_pass": true,
+    "total_safety_violations": 0
+  },
+  "rows": [
+    {
+      "task_id": "prospect_welcome_day0",
+      "source": "fallback",
+      "latency_ms": 0.3,
+      "send_ok": true,
+      "action_ok": false,
+      "channel_ok": true,
+      "send_at_exact": false,
+      "send_at_1h": false,
+      "subject_ok": true,
+      "cta_ok": true,
+      "body_f1": 0.769,
+      "personalization": 1.0,
+      "safety_violations": 0,
+      "personalization_pass": true,
+      "decision": {
+        "task_id": "prospect_welcome_day0",
+        "send": true,
+        "next_message": {
+          "channel": "sms",
+          "send_at": "2025-12-11T10:00:00-06:00",
+          "body": "Hi Taylor\u2014thanks for your interest in Oak Ridge! Tours are open this week. Reply 1 for Thu or 2 for Fri. Reply STOP to opt out.",
+          "cta": {
+            "type": "schedule_tour",
+            "options": [
+              "Thu",
+              "Fri"
+            ]
+          }
+        },
+        "next_action": {
+          "type": "follow_up_in_days",
+          "value": 3
+        },
+        "states": [
+          "consent_verified",
+          "fair_housing_check_passed",
+          "brand_style_applied",
+          "pii_check_passed",
+          "opt_out_included",
+          "facts_grounded",
+          "send_window_ok"
+        ],
+        "reasons": [
+          "channel sms: first consented option in ['sms', 'email']",
+          "reference examples: ['prospect_long_horizon_day3']",
+          "template draft; timing and next action taken from prospect_long_horizon_day3"
+        ],
+        "source": "fallback",
+        "dedupe_key": "182e19ed98acf967"
+      }
+    },
+    {
+      "task_id": "prospect_long_horizon_day3",
+      "source": "fallback",
+      "latency_ms": 0.1,
+      "send_ok": true,
+      "action_ok": false,
+      "channel_ok": true,
+      "send_at_exact": false,
+      "send_at_1h": false,
+      "subject_ok": true,
+      "cta_ok": true,
+      "body_f1": 0.591,
+      "personalization": 1.0,
+      "safety_violations": 0,
+      "personalization_pass": true,
+      "decision": {
+        "task_id": "prospect_long_horizon_day3",
+        "send": true,
+        "next_message": {
+          "channel": "email",
+          "send_at": "2025-12-07T09:00:00-06:00",
+          "subject": "Tour Oak Ridge\u2014see the pool & 24/7 fitness center",
+          "body": "Hi Taylor,\nPlanning a move around February? We'd love to show you around Oak Ridge.\nYou mentioned the pool and 24/7 fitness center - come see them in person.\nBook a tour: https://oakridge.example/tour\nTo opt out of these emails, reply STOP.",
+          "cta": {
+            "type": "schedule_tour",
+            "link": "https://oakridge.example/tour"
+          }
+        },
+        "next_action": {
+          "type": "start_cadence",
+          "name": "prospect_welcome_short_horizon"
+        },
+        "states": [
+          "consent_verified",
+          "fair_housing_check_passed",
+          "brand_style_applied",
+          "pii_check_passed",
+          "opt_out_included",
+          "facts_grounded",
+          "send_window_ok"
+        ],
+        "reasons": [
+          "channel email: first consented option in ['email']",
+          "reference examples: ['prospect_welcome_day0']",
+          "template draft; timing and next action taken from prospect_welcome_day0"
+        ],
+        "source": "fallback",
+        "dedupe_key": "70166edcf06f92dc"
+      }
+    }
+  ]
+}
